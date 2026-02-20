@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageVault - Image Search API</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Background -->
+        <div class="bg-gradient"></div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="logo">🖼️ ImageVault</h1>
+                <p class="tagline">Powerful Image Search API</p>
+            </header>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-form">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search for images..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+                <p class="search-hint">Try: cats, nature, technology, space...</p>
+            </section>
+
+            <!-- Main Grid -->
+            <div class="main-grid">
+                <!-- Results Section -->
+                <section class="results-section">
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading-state" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Searching for images...</p>
+                    </div>
+
+                    <!-- Results Gallery -->
+                    <div id="resultsGallery" class="gallery" style="display: none;">
+                        <!-- Images will be rendered here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h2>Start Searching</h2>
+                        <p>Enter a search term above to find images</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="pagination" class="pagination" style="display: none;">
+                        <button id="prevBtn" class="page-btn" disabled>← Previous</button>
+                        <span id="pageInfo" class="page-info">Page 1</span>
+                        <button id="nextBtn" class="page-btn">Next →</button>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="errorState" class="error-state" style="display: none;">
+                        <div class="error-icon">⚠️</div>
+                        <h2>Search Failed</h2>
+                        <p id="errorMessage">Please try again</p>
+                    </div>
+                </section>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- API Documentation -->
+                    <div class="api-docs">
+                        <h3>📚 API Documentation</h3>
+                        
+                        <div class="doc-section">
+                            <h4>Search Images</h4>
+                            <code class="code-block">/api/query/{search}?page=1</code>
+                            <p>Get image URLs, descriptions, and page URLs for search results.</p>
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>Recent Searches</h4>
+                            <code class="code-block">/api/recent</code>
+                            <p>Get a list of the most recently submitted search strings.</p>
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>Response Format</h4>
+                            <pre class="code-block">{
+  "success": true,
+  "data": [
+    {
+      "imageUrl": "...",
+      "pageUrl": "...",
+      "description": "..."
+    }
+  ],
+  "page": 1
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Recent Searches -->
+                    <div class="recent-searches">
+                        <h3>🕐 Recent Searches</h3>
+                        <div id="recentList" class="recent-list">
+                            <p class="no-recent">No recent searches</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>ImageVault - Image Search Abstraction Layer</p>
+                <p class="footer-note">Powered by Bing Image Search API</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <img id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <h3 id="modalTitle"></h3>
+                <p id="modalDescription"></p>
+                <a id="modalLink" href="" target="_blank" class="modal-link">View on Source</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
